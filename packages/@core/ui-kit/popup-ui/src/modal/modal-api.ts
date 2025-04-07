@@ -123,12 +123,14 @@ export class ModalApi {
     return this.setState({ submitting: isLocked });
   }
 
+  /**
+   * loading和lock的区别
+   * loading允许关闭窗口
+   * lock不允许关闭窗口
+   * @param loading 是否loading
+   */
   modalLoading(loading: boolean) {
-    this.store.setState((prev) => ({
-      ...prev,
-      confirmLoading: loading,
-      loading,
-    }));
+    this.setState({ confirmLoading: loading, loading });
   }
 
   /**

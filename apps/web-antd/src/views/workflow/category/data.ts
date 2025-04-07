@@ -25,6 +25,10 @@ export const columns: VxeGridProps['columns'] = [
     title: '排序',
   },
   {
+    field: 'createTime',
+    title: '创建时间',
+  },
+  {
     field: 'action',
     fixed: 'right',
     slots: { default: 'action' },
