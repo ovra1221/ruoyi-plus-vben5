@@ -22,6 +22,7 @@ export const querySchema: FormSchemaGetter = () => [
   {
     component: 'Select',
     componentProps: {
+      optionFilterProp: 'label',
       options: getDictOptions(DictEnum.SYS_COMMON_STATUS),
     },
     fieldName: 'status',
@@ -35,10 +36,17 @@ export const querySchema: FormSchemaGetter = () => [
 ];
 
 export const columns: VxeGridProps['columns'] = [
-  { type: 'checkbox', width: 60 },
+  {
+    align: 'center',
+    type: 'checkbox',
+    width: 45,
+    resizable: false,
+  },
   {
     title: '用户账号',
     field: 'userName',
+    minWidth: 120,
+    width: 120,
   },
   {
     title: '登录平台',
@@ -47,11 +55,15 @@ export const columns: VxeGridProps['columns'] = [
   {
     title: 'IP地址',
     field: 'ipaddr',
+    align: 'center',
+    minWidth: 120,
+    width: 120,
   },
   {
     title: 'IP地点',
     field: 'loginLocation',
-    width: 200,
+    minWidth: 120,
+    width: 120,
   },
   {
     title: '浏览器',
@@ -84,6 +96,9 @@ export const columns: VxeGridProps['columns'] = [
   {
     title: '登录结果',
     field: 'status',
+    align: 'center',
+    minWidth: 100,
+    width: 100,
     slots: {
       default: ({ row }) => {
         return renderDict(row.status, DictEnum.SYS_COMMON_STATUS);
@@ -97,6 +112,9 @@ export const columns: VxeGridProps['columns'] = [
   {
     title: '日期',
     field: 'loginTime',
+    align: 'center',
+    minWidth: 160,
+    width: 160,
   },
   {
     field: 'action',

@@ -28,6 +28,7 @@ export const querySchema: FormSchemaGetter = () => [
   {
     component: 'Select',
     componentProps: {
+      optionFilterProp: 'label',
       options: [
         { label: '是', value: '0' },
         { label: '否', value: '1' },
@@ -39,7 +40,12 @@ export const querySchema: FormSchemaGetter = () => [
 ];
 
 export const columns: VxeGridProps['columns'] = [
-  { type: 'checkbox', width: 60 },
+  {
+    align: 'center',
+    type: 'checkbox',
+    width: 45,
+    resizable: false,
+  },
   {
     title: '配置名称',
     field: 'configKey',

@@ -37,7 +37,7 @@ const formOptions: VbenFormProps = {
     labelWidth: 60,
   },
   showCollapseButton: false,
-  wrapperClass: 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3',
+  wrapperClass: 'grid-cols-1 md:grid-cols-2 lg:grid-cols-4',
 };
 
 const gridOptions: VxeGridProps = {
@@ -48,8 +48,10 @@ const gridOptions: VxeGridProps = {
   },
   columns: [
     {
+      align: 'center',
       type: 'checkbox',
-      width: 60,
+      width: 45,
+      resizable: false,
     },
     {
       title: '表名称',
@@ -64,16 +66,27 @@ const gridOptions: VxeGridProps = {
     {
       title: '创建时间',
       field: 'createTime',
+      align: 'center',
+      minWidth: 160,
+      width: 160,
     },
     {
       title: '更新时间',
       field: 'updateTime',
+      align: 'center',
+      minWidth: 160,
+      width: 160,
     },
   ],
   keepSource: true,
   size: 'small',
   minHeight: 400,
-  pagerConfig: {},
+  pagerConfig: {
+    // 默认条数
+    pageSize: 10,
+    // 分页可选条数
+    pageSizes: [10, 20, 30, 40, 50],
+  },
   proxyConfig: {
     ajax: {
       query: async ({ page }, formValues = {}) => {
@@ -137,7 +150,7 @@ async function handleSubmit() {
 </script>
 
 <template>
-  <BasicModal class="w-[800px]" title="导入表">
+  <BasicModal class="w-[1000px]" title="导入表">
     <BasicTable />
   </BasicModal>
 </template>

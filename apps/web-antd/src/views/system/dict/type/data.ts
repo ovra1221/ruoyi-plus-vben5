@@ -17,7 +17,12 @@ export const querySchema: FormSchemaGetter = () => [
 ];
 
 export const columns: VxeGridProps['columns'] = [
-  { type: 'checkbox', width: 60 },
+  {
+    align: 'center',
+    type: 'checkbox',
+    width: 45,
+    resizable: false,
+  },
   {
     title: '字典名称',
     field: 'dictName',
@@ -26,14 +31,17 @@ export const columns: VxeGridProps['columns'] = [
     title: '字典类型',
     field: 'dictType',
   },
-  {
-    title: '备注',
-    field: 'remark',
-  },
-  {
-    title: '创建时间',
-    field: 'createTime',
-  },
+  // {
+  //   title: '备注',
+  //   field: 'remark',
+  // },
+  // {
+  //   field: 'createTime',
+  //   title: '创建时间',
+  //   align: 'center',
+  //   minWidth: 160,
+  //   width: 160,
+  // },
   {
     field: 'action',
     fixed: 'right',

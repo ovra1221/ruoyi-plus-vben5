@@ -21,6 +21,7 @@ export const querySchema: FormSchemaGetter = () => [
   {
     component: 'Select',
     componentProps: {
+      optionFilterProp: 'label',
       options: getDictOptions(DictEnum.SYS_NORMAL_DISABLE),
     },
     fieldName: 'status',
@@ -29,7 +30,12 @@ export const querySchema: FormSchemaGetter = () => [
 ];
 
 export const columns: VxeGridProps['columns'] = [
-  { type: 'checkbox', width: 60 },
+  {
+    align: 'center',
+    type: 'checkbox',
+    width: 45,
+    resizable: false,
+  },
   {
     title: '客户端ID',
     field: 'clientId',
@@ -86,6 +92,9 @@ export const columns: VxeGridProps['columns'] = [
   {
     title: '状态',
     field: 'status',
+    align: 'center',
+    minWidth: 100,
+    width: 100,
     slots: {
       default: 'status',
     },
@@ -137,9 +146,9 @@ export const drawerSchema: FormSchemaGetter = () => [
   {
     component: 'Select',
     componentProps: {
+      optionFilterProp: 'label',
       getPopupContainer,
       mode: 'multiple',
-      optionFilterProp: 'label',
       options: getDictOptions(DictEnum.SYS_GRANT_TYPE),
     },
     fieldName: 'grantTypeList',
@@ -149,6 +158,7 @@ export const drawerSchema: FormSchemaGetter = () => [
   {
     component: 'Select',
     componentProps: {
+      optionFilterProp: 'label',
       allowClear: false,
       getPopupContainer,
       options: getDictOptions(DictEnum.SYS_DEVICE_TYPE),

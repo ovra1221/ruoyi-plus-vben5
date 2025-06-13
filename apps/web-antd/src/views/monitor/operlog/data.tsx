@@ -20,6 +20,7 @@ export const querySchema: FormSchemaGetter = () => [
   {
     component: 'Select',
     componentProps: {
+      optionFilterProp: 'label',
       options: getDictOptions(DictEnum.SYS_OPER_TYPE),
     },
     fieldName: 'businessType',
@@ -33,6 +34,7 @@ export const querySchema: FormSchemaGetter = () => [
   {
     component: 'Select',
     componentProps: {
+      optionFilterProp: 'label',
       options: getDictOptions(DictEnum.SYS_COMMON_STATUS),
     },
     fieldName: 'status',
@@ -49,11 +51,19 @@ export const querySchema: FormSchemaGetter = () => [
 ];
 
 export const columns: VxeGridProps['columns'] = [
-  { type: 'checkbox', width: 60 },
+  {
+    align: 'center',
+    type: 'checkbox',
+    width: 45,
+    resizable: false,
+  },
   { field: 'title', title: '系统模块' },
   {
     title: '操作类型',
     field: 'businessType',
+    align: 'center',
+    minWidth: 100,
+    width: 100,
     slots: {
       default: ({ row }) => {
         return renderDict(row.businessType, DictEnum.SYS_OPER_TYPE);
@@ -66,6 +76,9 @@ export const columns: VxeGridProps['columns'] = [
   {
     field: 'status',
     title: '操作状态',
+    align: 'center',
+    minWidth: 100,
+    width: 100,
     slots: {
       default: ({ row }) => {
         return renderDict(row.status, DictEnum.SYS_COMMON_STATUS);

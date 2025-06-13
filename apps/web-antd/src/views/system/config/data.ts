@@ -21,6 +21,7 @@ export const querySchema: FormSchemaGetter = () => [
   {
     component: 'Select',
     componentProps: {
+      optionFilterProp: 'label',
       getPopupContainer,
       options: getDictOptions(DictEnum.SYS_YES_NO),
     },
@@ -35,7 +36,12 @@ export const querySchema: FormSchemaGetter = () => [
 ];
 
 export const columns: VxeGridProps['columns'] = [
-  { type: 'checkbox', width: 60 },
+  {
+    align: 'center',
+    type: 'checkbox',
+    width: 45,
+    resizable: false,
+  },
   {
     title: '参数名称',
     field: 'configName',
@@ -51,7 +57,9 @@ export const columns: VxeGridProps['columns'] = [
   {
     title: '系统内置',
     field: 'configType',
-    width: 120,
+    align: 'center',
+    minWidth: 90,
+    width: 90,
     slots: {
       default: ({ row }) => {
         return renderDict(row.configType, DictEnum.SYS_YES_NO);
@@ -63,8 +71,11 @@ export const columns: VxeGridProps['columns'] = [
     field: 'remark',
   },
   {
-    title: '创建时间',
     field: 'createTime',
+    title: '创建时间',
+    align: 'center',
+    minWidth: 160,
+    width: 160,
   },
   {
     field: 'action',

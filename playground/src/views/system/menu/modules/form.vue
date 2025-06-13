@@ -268,6 +268,7 @@ const schema: VbenFormSchema[] = [
   {
     component: 'Select',
     componentProps: {
+      optionFilterProp: 'label',
       allowClear: true,
       class: 'w-full',
       options: [
@@ -305,6 +306,7 @@ const schema: VbenFormSchema[] = [
   {
     component: 'Select',
     componentProps: {
+      optionFilterProp: 'label',
       allowClear: true,
       class: 'w-full',
       options: SystemMenuApi.BadgeVariants.map((v) => ({

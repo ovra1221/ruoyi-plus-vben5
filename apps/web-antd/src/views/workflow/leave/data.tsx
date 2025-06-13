@@ -48,7 +48,12 @@ export const querySchema: FormSchemaGetter = () => [
 ];
 
 export const columns: VxeGridProps['columns'] = [
-  { type: 'checkbox', width: 60 },
+  {
+    align: 'center',
+    type: 'checkbox',
+    width: 45,
+    resizable: false,
+  },
   {
     title: '请假类型',
     field: 'leaveType',
@@ -129,6 +134,7 @@ export const modalSchema: (isEdit: boolean) => VbenFormSchema[] = (
     fieldName: 'leaveType',
     component: 'Select',
     componentProps: {
+      optionFilterProp: 'label',
       options: leaveTypeOptions,
       getPopupContainer,
     },

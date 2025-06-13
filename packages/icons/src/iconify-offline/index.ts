@@ -11,7 +11,6 @@ import windowsIcon from '@iconify/icons-devicon/windows8';
 import alipayIcon from '@iconify/icons-fa-brands/alipay';
 import androidIcon from '@iconify/icons-flat-color-icons/android-os';
 import comandLine from '@iconify/icons-flat-color-icons/command-line';
-import folderIcon from '@iconify/icons-flat-color-icons/folder';
 import defaultOsIcon from '@iconify/icons-ic/outline-computer';
 import memoryIcon from '@iconify/icons-la/memory';
 import chromeIcon from '@iconify/icons-logos/chrome';
@@ -23,8 +22,6 @@ import redisIcon from '@iconify/icons-logos/redis';
 import safariIcon from '@iconify/icons-logos/safari';
 import vueIcon from '@iconify/icons-logos/vue';
 import iphoneIcon from '@iconify/icons-majesticons/iphone-x-apps-line';
-import menuIcon from '@iconify/icons-material-symbols/menu';
-import okButtonIcon from '@iconify/icons-mdi/button-pointer';
 import micromessengerIcon from '@iconify/icons-mdi/wechat';
 import defaultBrowserIcon from '@iconify/icons-ph/browser-duotone';
 import baiduIcon from '@iconify/icons-ri/baidu-fill';
@@ -36,6 +33,9 @@ import qqIcon from '@iconify/icons-simple-icons/tencentqq';
 import javaIcon from '@iconify/icons-skill-icons/java-light';
 import tsIcon from '@iconify/icons-skill-icons/typescript';
 import xmlIcon from '@iconify/icons-tabler/file-type-xml';
+import okButtonIcon from '@iconify/icons-tdesign/button';
+import folderIcon from '@iconify/icons-tdesign/folder';
+import menuIcon from '@iconify/icons-tdesign/menu';
 import githubOAuthIcon from '@iconify/icons-uiw/github';
 import excelIcon from '@iconify/icons-vscode-icons/file-type-excel';
 import osxIcon from '@iconify/icons-wpf/macos';
@@ -154,17 +154,14 @@ export const DefaultBrowserIcon = createIconifyOfflineIcon(
 
 // 菜单类型 目录/按钮/菜单
 export const FolderIcon = createIconifyOfflineIcon(
-  'flat-color-icons:folder',
+  'tdesign:folder',
   folderIcon,
 );
 export const OkButtonIcon = createIconifyOfflineIcon(
-  'mdi:button-pointer',
+  'tdesign:button',
   okButtonIcon,
 );
-export const MenuIcon = createIconifyOfflineIcon(
-  'material-symbols:menu',
-  menuIcon,
-);
+export const MenuIcon = createIconifyOfflineIcon('tdesign:menu', menuIcon);
 
 export const JavaIcon = createIconifyOfflineIcon(
   'skill-icons:java-light',

@@ -34,6 +34,7 @@ export const querySchema: FormSchemaGetter = () => [
   {
     component: 'Select',
     componentProps: {
+      optionFilterProp: 'label',
       options: getDictOptions(DictEnum.SYS_NORMAL_DISABLE),
     },
     fieldName: 'status',
@@ -47,7 +48,12 @@ export const querySchema: FormSchemaGetter = () => [
 ];
 
 export const columns: VxeGridProps['columns'] = [
-  { type: 'checkbox', width: 60 },
+  {
+    align: 'center',
+    type: 'checkbox',
+    width: 45,
+    resizable: false,
+  },
   {
     title: '角色名称',
     field: 'roleName',
@@ -78,16 +84,25 @@ export const columns: VxeGridProps['columns'] = [
   },
   {
     title: '排序',
+    align: 'center',
+    minWidth: 100,
+    width: 100,
     field: 'roleSort',
   },
   {
-    title: '状态',
     field: 'status',
+    title: '状态',
     slots: { default: 'status' },
+    align: 'center',
+    minWidth: 100,
+    width: 100,
   },
   {
-    title: '创建时间',
     field: 'createTime',
+    title: '创建时间',
+    align: 'center',
+    minWidth: 160,
+    width: 160,
   },
   {
     field: 'action',
@@ -131,6 +146,7 @@ export const drawerSchema: FormSchemaGetter = () => [
   {
     component: 'Select',
     componentProps: {
+      optionFilterProp: 'label',
       allowClear: false,
       options: getDictOptions(DictEnum.SYS_NORMAL_DISABLE),
       getPopupContainer,
@@ -204,6 +220,7 @@ export const authModalSchemas: FormSchemaGetter = () => [
   {
     component: 'Select',
     componentProps: {
+      optionFilterProp: 'label',
       allowClear: false,
       getPopupContainer,
       options: authScopeOptions,

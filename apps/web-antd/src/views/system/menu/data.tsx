@@ -21,6 +21,7 @@ export const querySchema: FormSchemaGetter = () => [
   {
     component: 'Select',
     componentProps: {
+      optionFilterProp: 'label',
       getPopupContainer,
       options: getDictOptions(DictEnum.SYS_NORMAL_DISABLE),
     },
@@ -30,6 +31,7 @@ export const querySchema: FormSchemaGetter = () => [
   {
     component: 'Select',
     componentProps: {
+      optionFilterProp: 'label',
       getPopupContainer,
       options: getDictOptions(DictEnum.SYS_SHOW_HIDE),
     },
@@ -86,8 +88,10 @@ export const columns: VxeGridProps['columns'] = [
   },
   {
     title: '排序',
+    align: 'center',
+    minWidth: 100,
+    width: 100,
     field: 'orderNum',
-    width: 120,
   },
   {
     title: '组件类型',
@@ -119,6 +123,8 @@ export const columns: VxeGridProps['columns'] = [
   {
     title: '状态',
     field: 'status',
+    align: 'center',
+    minWidth: 100,
     width: 100,
     slots: {
       default: ({ row }) => {
@@ -129,6 +135,8 @@ export const columns: VxeGridProps['columns'] = [
   {
     title: '显示',
     field: 'visible',
+    align: 'center',
+    minWidth: 100,
     width: 100,
     slots: {
       default: ({ row }) => {
@@ -137,8 +145,11 @@ export const columns: VxeGridProps['columns'] = [
     },
   },
   {
-    title: '创建时间',
     field: 'createTime',
+    title: '创建时间',
+    align: 'center',
+    minWidth: 160,
+    width: 160,
   },
   {
     field: 'action',
