@@ -76,6 +76,7 @@ const formOptions: VbenFormProps = {
     labelWidth: 80,
     componentProps: {
       allowClear: true,
+      showSearch: true,
     },
   },
   wrapperClass: 'grid-cols-2',

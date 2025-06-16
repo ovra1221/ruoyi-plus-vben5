@@ -25,7 +25,12 @@ export const querySchema: FormSchemaGetter = () => [
 ];
 
 export const columns: VxeGridProps['columns'] = [
-  { type: 'checkbox', width: 60 },
+  {
+    align: 'center',
+    type: 'checkbox',
+    width: 45,
+    resizable: false,
+  },
   {
     title: '主键',
     field: 'id',

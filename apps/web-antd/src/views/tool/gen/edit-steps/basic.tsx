@@ -50,6 +50,7 @@ export const formSchema: FormSchemaGetter = () => [
   {
     component: 'Select',
     componentProps: {
+      optionFilterProp: 'label',
       allowClear: false,
       getPopupContainer,
       options: [
@@ -65,6 +66,7 @@ export const formSchema: FormSchemaGetter = () => [
   {
     component: 'Select',
     componentProps: {
+      optionFilterProp: 'label',
       getPopupContainer,
     },
     dependencies: {
@@ -79,6 +81,7 @@ export const formSchema: FormSchemaGetter = () => [
   {
     component: 'Select',
     componentProps: {
+      optionFilterProp: 'label',
       allowClear: false,
     },
     dependencies: {
@@ -93,6 +96,7 @@ export const formSchema: FormSchemaGetter = () => [
   {
     component: 'Select',
     componentProps: {
+      optionFilterProp: 'label',
       allowClear: false,
     },
     dependencies: {

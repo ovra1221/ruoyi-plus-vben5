@@ -17,6 +17,7 @@ export const querySchema: FormSchemaGetter = () => [
   {
     component: 'Select',
     componentProps: {
+      optionFilterProp: 'label',
       getPopupContainer,
       options: getDictOptions(DictEnum.SYS_NORMAL_DISABLE),
     },
@@ -38,10 +39,16 @@ export const columns: VxeGridProps['columns'] = [
   {
     field: 'orderNum',
     title: '排序',
+    align: 'center',
+    minWidth: 100,
+    width: 100,
   },
   {
     field: 'status',
     title: '状态',
+    align: 'center',
+    minWidth: 100,
+    width: 100,
     slots: {
       default: ({ row }) => {
         return renderDict(row.status, DictEnum.SYS_NORMAL_DISABLE);
@@ -51,6 +58,9 @@ export const columns: VxeGridProps['columns'] = [
   {
     field: 'createTime',
     title: '创建时间',
+    align: 'center',
+    minWidth: 160,
+    width: 160,
   },
   {
     field: 'action',
@@ -105,6 +115,7 @@ export const drawerSchema: FormSchemaGetter = () => [
   {
     component: 'Select',
     componentProps: {
+      optionFilterProp: 'label',
       // 选中了就只能修改 不能重置为无负责人
       allowClear: false,
       getPopupContainer,

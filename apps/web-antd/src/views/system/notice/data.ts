@@ -21,6 +21,7 @@ export const querySchema: FormSchemaGetter = () => [
   {
     component: 'Select',
     componentProps: {
+      optionFilterProp: 'label',
       getPopupContainer,
       options: getDictOptions(DictEnum.SYS_NOTICE_TYPE),
     },
@@ -30,7 +31,12 @@ export const querySchema: FormSchemaGetter = () => [
 ];
 
 export const columns: VxeGridProps['columns'] = [
-  { type: 'checkbox', width: 60 },
+  {
+    align: 'center',
+    type: 'checkbox',
+    width: 45,
+    resizable: false,
+  },
   {
     title: '公告标题',
     field: 'noticeTitle',
@@ -38,7 +44,9 @@ export const columns: VxeGridProps['columns'] = [
   {
     title: '公告类型',
     field: 'noticeType',
-    width: 120,
+    align: 'center',
+    minWidth: 100,
+    width: 100,
     slots: {
       default: ({ row }) => {
         return renderDict(row.noticeType, DictEnum.SYS_NOTICE_TYPE);
@@ -48,7 +56,9 @@ export const columns: VxeGridProps['columns'] = [
   {
     title: '状态',
     field: 'status',
-    width: 120,
+    align: 'center',
+    minWidth: 100,
+    width: 100,
     slots: {
       default: ({ row }) => {
         return renderDict(row.status, DictEnum.SYS_NOTICE_STATUS);
@@ -61,8 +71,11 @@ export const columns: VxeGridProps['columns'] = [
     width: 150,
   },
   {
-    title: '创建时间',
     field: 'createTime',
+    title: '创建时间',
+    align: 'center',
+    minWidth: 160,
+    width: 160,
   },
   {
     field: 'action',

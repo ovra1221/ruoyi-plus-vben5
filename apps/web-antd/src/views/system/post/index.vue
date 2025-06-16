@@ -26,6 +26,7 @@ const formOptions: VbenFormProps = {
     labelWidth: 80,
     componentProps: {
       allowClear: true,
+      showSearch: true,
     },
   },
   schema: querySchema(),

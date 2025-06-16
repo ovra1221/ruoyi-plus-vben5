@@ -12,8 +12,9 @@ setupVbenVxeTable({
   configVxeTable: (vxeUI) => {
     vxeUI.setConfig({
       grid: {
-        align: 'center',
-        border: false,
+        align: 'left',
+        border: true,
+        headerAlign: 'center',
         minHeight: 180,
         formConfig: {
           // 全局禁用vxe-table的表单配置，使用formOptions
@@ -33,9 +34,9 @@ setupVbenVxeTable({
         showOverflow: true,
         pagerConfig: {
           // 默认条数
-          pageSize: 10,
+          pageSize: 15,
           // 分页可选条数
-          pageSizes: [10, 20, 30, 40, 50],
+          pageSizes: [15, 30, 50, 100, 200],
         },
         rowConfig: {
           // 鼠标移入行显示 hover 样式

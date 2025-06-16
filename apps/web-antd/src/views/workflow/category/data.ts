@@ -27,6 +27,9 @@ export const columns: VxeGridProps['columns'] = [
   {
     field: 'createTime',
     title: '创建时间',
+    align: 'center',
+    minWidth: 160,
+    width: 160,
   },
   {
     field: 'action',

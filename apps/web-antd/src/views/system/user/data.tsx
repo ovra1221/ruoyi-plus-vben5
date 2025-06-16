@@ -26,6 +26,7 @@ export const querySchema: FormSchemaGetter = () => [
   {
     component: 'Select',
     componentProps: {
+      optionFilterProp: 'label',
       getPopupContainer,
       options: getDictOptions(DictEnum.SYS_NORMAL_DISABLE),
     },
@@ -40,27 +41,34 @@ export const querySchema: FormSchemaGetter = () => [
 ];
 
 export const columns: VxeGridProps['columns'] = [
-  { type: 'checkbox', width: 60 },
   {
-    field: 'userName',
-    title: '名称',
-    minWidth: 80,
-  },
-  {
-    field: 'nickName',
-    title: '昵称',
-    minWidth: 130,
+    align: 'center',
+    type: 'checkbox',
+    width: 45,
+    resizable: false,
   },
   {
     field: 'avatar',
     title: '头像',
     slots: { default: 'avatar' },
+    align: 'center',
     minWidth: 80,
+    width: 80,
+  },
+  {
+    field: 'userName',
+    title: '用户账号',
+    minWidth: 140,
+  },
+  {
+    field: 'nickName',
+    title: '用户昵称',
+    minWidth: 140,
   },
   {
     field: 'deptName',
-    title: '部门',
-    minWidth: 120,
+    title: '所属部门',
+    minWidth: 140,
   },
   {
     field: 'phonenumber',
@@ -68,18 +76,24 @@ export const columns: VxeGridProps['columns'] = [
     formatter({ cellValue }) {
       return cellValue || '暂无';
     },
+    align: 'center',
+    width: 120,
     minWidth: 120,
   },
   {
     field: 'status',
     title: '状态',
     slots: { default: 'status' },
+    align: 'center',
     minWidth: 100,
+    width: 100,
   },
   {
     field: 'createTime',
     title: '创建时间',
-    minWidth: 150,
+    align: 'center',
+    minWidth: 160,
+    width: 160,
   },
   {
     field: 'action',
@@ -177,9 +191,9 @@ export const drawerSchema: FormSchemaGetter = () => [
   {
     component: 'Select',
     componentProps: {
+      optionFilterProp: 'label',
       getPopupContainer,
       mode: 'multiple',
-      optionFilterProp: 'label',
       optionLabelProp: 'label',
       placeholder: '请先选择部门',
     },
