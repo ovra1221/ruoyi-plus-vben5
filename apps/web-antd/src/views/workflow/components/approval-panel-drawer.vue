@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import type { ApprovalType } from './type';
+
 import type { FlowInfoResponse } from '#/api/workflow/instance/model';
 import type { TaskInfo } from '#/api/workflow/task/model';
 
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 
 import { useVbenDrawer, VbenAvatar } from '@vben/common-ui';
 import { DictEnum } from '@vben/constants';
@@ -22,7 +24,7 @@ const emit = defineEmits<{ reload: [] }>();
 
 interface DrawerProps {
   task: TaskInfo;
-  type: 'admin' | 'approve' | 'myself' | 'readonly';
+  type: ApprovalType;
 }
 
 const currentTask = ref<null | TaskInfo>(null);
@@ -31,8 +33,6 @@ const currentType = ref<DrawerProps['type'] | null>(null);
 
 const [BasicDrawer, drawerApi] = useVbenDrawer({
   title: '流程',
-  // 默认不显示footer
-  footer: false,
   onOpenChange: async (isOpen) => {
     if (!isOpen) {
       return null;
@@ -62,10 +62,10 @@ const [BasicDrawer, drawerApi] = useVbenDrawer({
       }
       // 最后赋值type
       currentType.value = type;
-      // 设置是否显示footer
-      drawerApi.setState({
-        footer: type !== 'readonly',
-      });
+      // // 设置是否显示footer
+      // drawerApi.setState({
+      //   footer: type !== 'readonly',
+      // });
     } catch (error) {
       console.error(error);
     } finally {
@@ -88,6 +88,10 @@ async function handleAfterAction() {
   emit('reload');
   drawerApi.close();
 }
+
+const showFooter = computed(() => {
+  return ![null, 'readonly'].includes(currentType.value);
+});
 </script>
 
 <template>
@@ -152,12 +156,14 @@ async function handleAfterAction() {
     </div>
 
     <template #footer>
+      <!-- TODO: 暂时只能这样处理 footer常驻但不显示内容 这个插槽有点迷 -->
       <FlowActions
-        v-if="currentTask && currentType"
+        v-if="showFooter && currentTask && currentType"
         :task="currentTask"
         :type="currentType"
         @reload="handleAfterAction"
       />
+      <div v-else></div>
     </template>
   </BasicDrawer>
 </template>
