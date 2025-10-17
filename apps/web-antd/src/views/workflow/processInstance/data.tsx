@@ -1,18 +1,27 @@
 import type { FormSchemaGetter } from '#/adapter/form';
 import type { VxeGridProps } from '#/adapter/vxe-table';
 
+import { markRaw } from 'vue';
+
 import { DictEnum } from '@vben/constants';
 
 import { OptionsTag } from '#/components/table';
 import { renderDict } from '#/utils/render';
 
+import { CopyComponent } from '../components';
+import { DefaultSlot } from '../components/helper';
 import { activityStatusOptions } from '../processDefinition/constant';
 
 export const querySchema: FormSchemaGetter = () => [
+  /**
+   * https://github.com/facebook/react/issues/6284
+   * https://github.com/ant-design/ant-design/issues/2950#issuecomment-245852795
+   * nodeName算一种`关键字` 会导致报错
+   */
   {
     component: 'Input',
     label: '任务名称',
-    fieldName: 'nodeName',
+    fieldName: '_nodeName',
   },
   {
     component: 'Input',
@@ -23,6 +32,17 @@ export const querySchema: FormSchemaGetter = () => [
     component: 'Input',
     label: '流程编码',
     fieldName: 'flowCode',
+  },
+  {
+    fieldName: 'createByIds',
+    defaultValue: [],
+    component: markRaw(DefaultSlot),
+    label: '申请人',
+    renderComponentContent: (model) => ({
+      default: () => (
+        <CopyComponent avatarSize={30} v-model:userList={model.createByIds} />
+      ),
+    }),
   },
 ];
 

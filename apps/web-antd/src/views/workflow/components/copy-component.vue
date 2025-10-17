@@ -1,6 +1,6 @@
 <!--抄送组件-->
 <script setup lang="ts">
-import type { PropType } from 'vue';
+import type { CSSProperties, PropType } from 'vue';
 
 import type { User } from '#/api/system/user/model';
 
@@ -18,7 +18,11 @@ defineOptions({
 });
 
 const props = withDefaults(
-  defineProps<{ allowUserIds?: string; ellipseNumber?: number }>(),
+  defineProps<{
+    allowUserIds?: string;
+    avatarSize?: number;
+    ellipseNumber?: number;
+  }>(),
   {
     /**
      * 最大显示的头像数量 超过显示为省略号头像
@@ -28,6 +32,10 @@ const props = withDefaults(
      * 允许选择允许选择的人员ID 会当做参数拼接在uselist接口
      */
     allowUserIds: '',
+    /**
+     * 头像大小
+     */
+    avatarSize: 36,
   },
 );
 
@@ -57,6 +65,14 @@ function handleFinish(userList: User[]) {
 const displayedList = computed(() => {
   return userListModel.value.slice(0, props.ellipseNumber);
 });
+
+const avatarStyle = computed<CSSProperties>(() => {
+  const { avatarSize } = props;
+  return {
+    width: `${avatarSize}px`,
+    height: `${avatarSize}px`,
+  };
+});
 </script>
 
 <template>
@@ -71,8 +87,9 @@ const displayedList = computed(() => {
         <div>
           <VbenAvatar
             :alt="user?.nickName ?? ''"
-            class="bg-primary size-[36px] cursor-pointer rounded-full border text-white"
+            class="bg-primary cursor-pointer rounded-full border text-white"
             src=""
+            :size="avatarSize"
           />
         </div>
       </Tooltip>
@@ -82,13 +99,14 @@ const displayedList = computed(() => {
       >
         <Avatar
           v-if="userListModel.length > ellipseNumber"
-          class="flex size-[36px] cursor-pointer items-center justify-center rounded-full border bg-[gray] text-white"
+          class="flex cursor-pointer items-center justify-center rounded-full border bg-[gray] text-white"
+          :style="avatarStyle"
         >
           +{{ userListModel.length - props.ellipseNumber }}
         </Avatar>
       </Tooltip>
     </AvatarGroup>
-    <a-button size="small" @click="handleOpen">选择人员</a-button>
+    <a-button class="ml-1" size="small" @click="handleOpen">选择人员</a-button>
     <UserSelectModal
       :allow-user-ids="allowUserIds"
       @cancel="$emit('cancel')"

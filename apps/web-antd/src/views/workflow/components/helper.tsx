@@ -1,3 +1,4 @@
+/* eslint-disable vue/one-component-per-file */
 import { defineComponent, h, ref } from 'vue';
 
 import { Modal } from 'ant-design-vue';
@@ -58,3 +59,13 @@ export function getDiffTimeString(dateTime: string) {
   const diffText = dayjs.duration(diffSeconds, 'seconds').humanize();
   return diffText;
 }
+
+/**
+ * 使用默认插槽来定义schema
+ */
+export const DefaultSlot = defineComponent({
+  name: 'DefaultSlot',
+  render() {
+    return <div>{this.$slots.default?.()}</div>;
+  },
+});

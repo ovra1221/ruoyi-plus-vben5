@@ -13,6 +13,7 @@ import { $t } from '@vben/locales';
 import { getVxePopupContainer } from '@vben/utils';
 
 import { Modal, Popconfirm, RadioGroup, Space } from 'ant-design-vue';
+import { isArray } from 'lodash-es';
 
 import { useVbenVxeGrid, vxeCheckboxChecked } from '#/adapter/vxe-table';
 import {
@@ -93,6 +94,18 @@ const gridOptions: VxeGridProps = {
           formValues.category = selectedCode.value[0];
         } else {
           Reflect.deleteProperty(formValues, 'category');
+        }
+
+        // 转换数据
+        if (isArray(formValues.createByIds)) {
+          formValues.createByIds = (formValues.createByIds as Array<any>).map(
+            (item) => item.userId,
+          );
+        }
+        // 使用nodeName会导致选人组件hover报错
+        if (formValues._nodeName) {
+          formValues.nodeName = formValues._nodeName;
+          Reflect.deleteProperty(formValues, '_nodeName');
         }
 
         return await currentTypeApi({

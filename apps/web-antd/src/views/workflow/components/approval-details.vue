@@ -1,6 +1,6 @@
 <!--
 审批详情
-动态渲染要显示的内容 需要再flowDescripionsMap先定义好组件
+动态渲染要显示的内容 需要在flowDescripionsMap先定义好组件
 -->
 <script setup lang="ts">
 import type { FlowComponentsMapMapKey } from '../register';
@@ -20,8 +20,6 @@ defineOptions({
 
 defineProps<{
   currentFlowInfo: FlowInfoResponse;
-  iframeHeight: number;
-  iframeLoaded: boolean;
   task: TaskInfo;
 }>();
 </script>

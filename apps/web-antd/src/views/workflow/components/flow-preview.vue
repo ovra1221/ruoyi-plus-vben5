@@ -28,5 +28,5 @@ const { iframeRef } = useWarmflowIframe();
 </script>
 
 <template>
-  <iframe ref="iframeRef" :src="url" class="h-[500px] w-full border"></iframe>
+  <iframe ref="iframeRef" :src="url" class="h-[600px] w-full border"></iframe>
 </template>
