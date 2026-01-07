@@ -19,6 +19,7 @@ export async function node(): Promise<Linter.Config[]> {
           {
             allowModules: [
               'unbuild',
+              '@vitejs/plugin-vue',
               '@vben/vite-config',
               'vitest',
               'vite',
