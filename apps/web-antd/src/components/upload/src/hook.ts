@@ -219,6 +219,11 @@ export function useUpload(
       // 上传失败 网络原因导致httpStatus 不等于200
       case 'error': {
         removeCurrentFile(currentFile, fileList);
+        break;
+      }
+      case undefined: {
+        removeCurrentFile(currentFile, fileList);
+        break;
       }
     }
     emit('change', info);
