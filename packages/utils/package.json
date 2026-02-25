@@ -23,7 +23,7 @@
     "@vben-core/shared": "workspace:*",
     "@vben-core/typings": "workspace:*",
     "crypto-js": "^4.2.0",
-    "file-type": "^19.5.0",
+    "file-type": "^21.3.0",
     "jsencrypt": "^3.5.4",
     "sm-crypto": "^0.3.13",
     "vue-router": "catalog:"
